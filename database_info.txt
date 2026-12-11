@@ -1,0 +1,78 @@
+
+==================================================
+TABLE: Fact_Sales
+==================================================
+
+Columns:
+- date_key (INTEGER)
+- store_key (INTEGER)
+- dept_key (INTEGER)
+- weekly_sales (REAL)
+- temperature (REAL)
+- fuel_price (REAL)
+- cpi (REAL)
+- unemployment (REAL)
+- has_markdown (INTEGER)
+- total_markdown (REAL)
+
+Total Records: 421570
+
+Sample Data:
+(20100205, 1, 1, 24924.5, 42.31, 2.572, 211.0963582, 8.106, None, None)
+(20100212, 1, 1, 46039.49, 38.51, 2.548, 211.2421698, 8.106, None, None)
+(20100219, 1, 1, 41595.55, 39.93, 2.514, 211.2891429, 8.106, None, None)
+
+==================================================
+TABLE: Dim_Date
+==================================================
+
+Columns:
+- date_key (INTEGER)
+- full_date (TEXT)
+- year (INTEGER)
+- quarter (TEXT)
+- month (INTEGER)
+- month_name (TEXT)
+- week_of_year (INTEGER)
+- week_of_month (INTEGER)
+- is_holiday (INTEGER)
+- holiday_name (TEXT)
+
+Total Records: 143
+
+Sample Data:
+(20100205, '2010-02-05', 2010, 'Q1', 2, 'February', 5, 1, 0, None)
+(20100212, '2010-02-12', 2010, 'Q1', 2, 'February', 6, 2, 1, 'Super Bowl')
+(20100219, '2010-02-19', 2010, 'Q1', 2, 'February', 7, 3, 0, None)
+
+==================================================
+TABLE: Dim_Store
+==================================================
+
+Columns:
+- store_key (INTEGER)
+- store_id (INTEGER)
+- store_type (TEXT)
+- store_size (INTEGER)
+
+Total Records: 45
+
+Sample Data:
+(1, 1, 'A', 151315)
+(2, 2, 'A', 202307)
+(3, 3, 'B', 37392)
+
+==================================================
+TABLE: Dim_Department
+==================================================
+
+Columns:
+- dept_key (INTEGER)
+- dept_id (INTEGER)
+
+Total Records: 81
+
+Sample Data:
+(1, 1)
+(2, 2)
+(3, 3)
