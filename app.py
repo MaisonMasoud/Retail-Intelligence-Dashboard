@@ -679,7 +679,7 @@ sales_per_size = store_week_display["sales_per_size"].mean()
 
 # Markdown data is available from November 2011 onward.
 markdown_all = store_week_all[
-    store_week_all["full_date"] >= pd.Timestamp("2011-11-01")
+    store_week_all["full_date"] >= pd.Timestamp("2011-11-11")
 ].copy()
 
 # Store-specific median uses the full available markdown history.
@@ -1123,20 +1123,26 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-m1, m2 = st.columns(2)
+m1, m2, m3 = st.columns(3)
 
 with m1:
     st.metric(
         "Markdown Effect – All Weeks",
-        f"{markdown_effect_all:+.1f}%"
+        f"{markdown_effect_all:+.2f}%"
         if markdown_effect_all is not None else "N/A"
     )
 
 with m2:
     st.metric(
         "Markdown Effect – Non-Holiday Weeks",
-        f"{markdown_nonholiday:+.1f}%"
+        f"{markdown_nonholiday:+.2f}%"
         if markdown_nonholiday is not None else "N/A"
+    )
+
+with m3:
+    st.metric(
+        "Store-Weeks Used",
+        f"{len(markdown_period):,}"
     )
 
 if not markdown_display.empty:
@@ -1168,11 +1174,13 @@ if not markdown_display.empty:
     )
 
     st.plotly_chart(fig_markdown, use_container_width=True)
+
 else:
     st.info(
         "Markdown analysis is unavailable for this selected period. "
         "The dataset provides markdown information from November 2011."
     )
+
 
 
 # =========================================================
